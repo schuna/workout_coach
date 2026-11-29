@@ -229,20 +229,23 @@
     </div>
 
     <!-- Navigation Tabs: Mobile Scrollable -->
-    <div class="max-w-md sm:max-w-xl mx-auto px-2 flex border-t border-[var(--border-subtle)] overflow-x-auto no-scrollbar">
-      <button id="tab-nav-workout" type="button" class="tab-btn active flex-1 min-w-[64px] px-1.5 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-[#3182F6] text-[#3182F6] whitespace-nowrap text-center transition-colors">
+    <div class="max-w-md sm:max-w-xl mx-auto px-1.5 flex border-t border-[var(--border-subtle)] overflow-x-auto no-scrollbar">
+      <button id="tab-nav-routine" type="button" class="tab-btn active flex-1 min-w-[56px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-[#3182F6] text-[#3182F6] whitespace-nowrap text-center transition-colors">
+        ✨ 추천
+      </button>
+      <button id="tab-nav-workout" type="button" class="tab-btn flex-1 min-w-[58px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
         🏋️ 웨이트
       </button>
-      <button id="tab-nav-cardio" type="button" class="tab-btn flex-1 min-w-[64px] px-1.5 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
+      <button id="tab-nav-cardio" type="button" class="tab-btn flex-1 min-w-[58px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
         🏃 유산소
       </button>
-      <button id="tab-nav-history" type="button" class="tab-btn flex-1 min-w-[64px] px-1.5 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
-        📊 기록/통계
+      <button id="tab-nav-history" type="button" class="tab-btn flex-1 min-w-[56px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
+        📊 통계
       </button>
-      <button id="tab-nav-settings" type="button" class="tab-btn flex-1 min-w-[64px] px-1.5 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
+      <button id="tab-nav-settings" type="button" class="tab-btn flex-1 min-w-[54px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
         🔗 시트
       </button>
-      <button id="tab-nav-exercises" type="button" class="tab-btn flex-1 min-w-[64px] px-1.5 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
+      <button id="tab-nav-exercises" type="button" class="tab-btn flex-1 min-w-[54px] px-1 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors">
         ⚙️ 종목
       </button>
     </div>
@@ -252,9 +255,94 @@
   <main class="flex-1 max-w-md sm:max-w-xl w-full mx-auto p-3 sm:p-5 flex flex-col justify-start">
 
     <!-- ============================================== -->
+    <!-- VIEW 0: AI WEEKLY RECOMMENDED ROUTINE          -->
+    <!-- ============================================== -->
+    <div id="view-routine" class="space-y-4">
+
+      <!-- Header & Week Selector Card -->
+      <div class="toss-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#3182F6] bg-[var(--toss-blue-weak)] px-2.5 py-0.5 rounded-full border border-[#3182F6]/20 inline-block mb-1.5">
+              ✨ AI 주간 코칭
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2">
+              <span>AI 주간 추천 루틴</span>
+              <span id="routine-week-progress" class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--toss-blue-weak)] text-[var(--toss-blue-weak-text)] border border-[#3182F6]/25 font-mono-num font-bold">완료 0 / 0</span>
+            </h2>
+          </div>
+          <button id="btn-routine-sync" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#3182F6] hover:bg-[#1B64DA] active:scale-[0.98] text-white font-bold text-[11px] shadow-sm transition-all flex items-center gap-1 shrink-0">
+            <span id="routine-sync-spinner" class="hidden">🔄</span>
+            <span>🔄 시트 동기화</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <label for="routine-week-select" class="text-[11px] text-[var(--text-muted)] font-semibold shrink-0">적용 주차</label>
+          <select id="routine-week-select" class="flex-1 bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] rounded-xl px-3 py-2 text-xs font-mono-num font-bold text-[var(--text-primary)] focus:outline-none focus:border-[#3182F6] focus:ring-1 focus:ring-[#3182F6]">
+            <option value="">추천 루틴 불러오기 대기 중</option>
+          </select>
+        </div>
+
+        <div id="routine-no-url-alert" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-300 text-xs flex items-center justify-between gap-2">
+          <span class="text-[11px]">구글 시트 연동 URL이 등록되지 않았습니다.</span>
+          <button id="btn-go-settings-from-routine" type="button" class="px-2.5 py-1 bg-amber-500 text-white text-[11px] font-bold rounded-lg shrink-0">
+            설정하기
+          </button>
+        </div>
+      </div>
+
+      <!-- Today's Highlight Card -->
+      <div id="routine-today-section" class="toss-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-black text-[var(--text-primary)] flex items-center gap-1.5">
+            <span>🔥</span><span>오늘의 추천 운동</span>
+          </h3>
+          <span id="routine-today-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--toss-blue-weak)] text-[var(--toss-blue-weak-text)] border border-[#3182F6]/25 font-mono-num font-bold">
+            -
+          </span>
+        </div>
+
+        <button id="btn-routine-start-today-weights" type="button" class="hidden w-full py-3 rounded-xl bg-[#3182F6] hover:bg-[#1B64DA] active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+          <span>⚡ 오늘의 웨이트 한 번에 담기</span>
+        </button>
+
+        <div id="routine-today-cards" class="space-y-2.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Weekly Full Schedule Card -->
+      <div id="routine-weekly-section" class="toss-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-black text-[var(--text-primary)] flex items-center gap-1.5">
+            <span>📅</span><span>주간 전체 루틴</span>
+          </h3>
+          <span class="text-[10px] text-[var(--text-muted)]">일 ~ 토</span>
+        </div>
+
+        <div id="routine-day-filters" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" class="routine-day-pill active px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#3182F6] text-white whitespace-nowrap transition-all" data-day="ALL">전체</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="일">일</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="월">월</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="화">화</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="수">수</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="목">목</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="금">금</button>
+          <button type="button" class="routine-day-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] whitespace-nowrap transition-all" data-day="토">토</button>
+        </div>
+
+        <div id="routine-weekly-list" class="space-y-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
     <!-- VIEW 1: WORKOUT SECTION -->
     <!-- ============================================== -->
-    <div id="view-workout" class="w-full flex-1 flex flex-col">
+    <div id="view-workout" class="hidden w-full flex-1 flex flex-col">
 
       <!-- Step Process Navigator Bar -->
       <div id="step-process-navigator" class="mb-3.5 px-1 flex items-center justify-between text-[11px] font-bold overflow-x-auto no-scrollbar">
@@ -372,15 +460,28 @@
             <div class="bg-[var(--bg-surface-subtle)] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] flex items-center gap-2">
               <span class="text-[11px] text-[var(--text-muted)] font-semibold">세트</span>
               <div class="flex items-center gap-1">
-                <button id="btn-dec-sets" type="button" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-[var(--text-primary)] font-bold text-base flex items-center justify-center">-</button>
+                <button id="btn-dec-sets" type="button" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--border-subtle)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-bold text-base flex items-center justify-center">-</button>
                 <span id="plan-sets-count" class="font-mono-num font-bold text-base text-[#3182F6] w-6 text-center">4</span>
-                <button id="btn-inc-sets" type="button" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-[var(--text-primary)] font-bold text-base flex items-center justify-center">+</button>
+                <button id="btn-inc-sets" type="button" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--border-subtle)] border border-[var(--border-subtle)] text-[var(--text-primary)] font-bold text-base flex items-center justify-center">+</button>
               </div>
             </div>
           </div>
 
+          <!-- Multi-exercise Plan Tabs (Visible when >= 2 exercises) -->
+          <div id="plan-exercise-tabs" class="hidden mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- AI Coaching Guide Banner (Visible when launched from AI Weekly Routine) -->
+          <div id="plan-ai-guide-box" class="hidden mt-3 p-3 rounded-xl bg-[var(--toss-blue-weak)] border border-[#3182F6]/30 space-y-1">
+            <div class="text-[10px] font-bold text-[#3182F6] flex items-center gap-1">
+              <span>✨ AI 코칭 가이드</span>
+            </div>
+            <p id="plan-ai-guide-text" class="text-xs font-semibold text-[var(--text-primary)] leading-relaxed"></p>
+          </div>
+
           <!-- Last Session History Reference Banner -->
-          <div id="plan-last-record-box" class="hidden mt-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-[var(--border-subtle)] rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div id="plan-last-record-box" class="hidden mt-3 bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] rounded-xl p-2.5 flex items-center justify-between gap-2">
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1 text-[10px] text-[var(--text-muted)] font-semibold">
                 <span>📅 최근 수행 기록</span>
@@ -397,10 +498,10 @@
 
           <!-- Quick Autofill Tools -->
           <div class="mt-3 flex items-center justify-between gap-2 bg-[var(--bg-surface-subtle)]/60 p-2 rounded-xl border border-[var(--border-subtle)]/80">
-            <button id="btn-quick-copy-1st" type="button" class="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-[var(--text-primary)] transition-colors text-center">
+            <button id="btn-quick-copy-1st" type="button" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--border-subtle)] border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-primary)] transition-colors text-center">
               1세트 값 일괄복사
             </button>
-            <button id="btn-quick-pyramid" type="button" class="flex-1 py-1 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-[var(--text-primary)] transition-colors text-center">
+            <button id="btn-quick-pyramid" type="button" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--border-subtle)] border border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--text-primary)] transition-colors text-center">
               피라미드 (+5kg/-2회)
             </button>
           </div>
@@ -1188,10 +1289,86 @@ function normalizeTimeHHMM(val) {
   return ('0' + hh).slice(-2) + ':' + ('0' + mm).slice(-2);
 }
 
-// 1. 구글 시트에서 운동 기록 가져오기 (GET)
+function normalizeDayKr(val) {
+  var s = String(val || '').trim().replace(/\s+/g, '');
+  if (!s) return '';
+  s = s.replace(/요일$/, '');
+  var map = {
+    'SUN': '일', 'SUNDAY': '일', '일': '일',
+    'MON': '월', 'MONDAY': '월', '월': '월',
+    'TUE': '화', 'TUESDAY': '화', '화': '화',
+    'WED': '수', 'WEDNESDAY': '수', '수': '수',
+    'THU': '목', 'THURSDAY': '목', '목': '목',
+    'FRI': '금', 'FRIDAY': '금', '금': '금',
+    'SAT': '토', 'SATURDAY': '토', '토': '토'
+  };
+  var upper = s.toUpperCase();
+  if (map[upper]) return map[upper];
+  return map[s] || s;
+}
+
+function readWeeklyRoutine(ss) {
+  var sheet = ss.getSheetByName("주간 추천 루틴");
+  if (!sheet) return [];
+  var displayData = sheet.getDataRange().getDisplayValues();
+  if (!displayData || displayData.length < 2) return [];
+
+  var headers = displayData[0];
+  function findCol(patterns, fallback) {
+    for (var c = 0; c < headers.length; c++) {
+      var h = String(headers[c] || '').replace(/\s+/g, '');
+      for (var p = 0; p < patterns.length; p++) {
+        if (patterns[p].test(h)) return c;
+      }
+    }
+    return fallback;
+  }
+
+  var idxWeek = findCol([/주차/], 0);
+  var idxDay = findCol([/요일/], 1);
+  var idxCategory = findCol([/구분|부위/], 2);
+  var idxExercise = findCol([/종목/], 3);
+  var idxSets = findCol([/세트/], 4);
+  var idxWeight = findCol([/무게|중량/], 5);
+  var idxReps = findCol([/횟수/], 6);
+  var idxGuide = findCol([/가이드|코칭|메모/], 7);
+
+  var routine = [];
+  for (var i = 1; i < displayData.length; i++) {
+    var row = displayData[i];
+    var week = String(row[idxWeek] || '').trim();
+    var day = normalizeDayKr(row[idxDay]);
+    var category = String(row[idxCategory] || '').trim();
+    var exercise = String(row[idxExercise] || '').trim();
+    if (!week && !day && !exercise) continue;
+    var repsText = String(row[idxReps] || '').trim();
+    routine.push({
+      week: week,
+      day: day,
+      category: category,
+      exercise: exercise,
+      targetSets: parseInt(String(row[idxSets] || '').replace(/[^0-9]/g, ''), 10) || 1,
+      targetWeight: parseFloat(String(row[idxWeight] || '').replace(/[^0-9.]/g, '')) || 0,
+      targetReps: parseInt(repsText.replace(/[^0-9]/g, ''), 10) || 0,
+      targetRepsText: repsText,
+      guide: String(row[idxGuide] || '').trim()
+    });
+  }
+  return routine;
+}
+
+// 1. 구글 시트에서 운동 기록 및 주간 추천 루틴 가져오기 (GET)
 function doGet(e) {
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var reqType = (e && e.parameter && e.parameter.type) ? String(e.parameter.type).toLowerCase() : '';
+    if (reqType === 'routine') {
+      return ContentService.createTextOutput(JSON.stringify({
+        result: "success",
+        routine: readWeeklyRoutine(ss)
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     var sheet = ss.getSheetByName("운동 기록");
     if (!sheet) return ContentService.createTextOutput(JSON.stringify({ result: "error" })).setMimeType(ContentService.MimeType.JSON);
     var displayData = sheet.getDataRange().getDisplayValues();
@@ -1213,7 +1390,11 @@ function doGet(e) {
         });
       }
     }
-    return ContentService.createTextOutput(JSON.stringify({ result: "success", rows: rows })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({
+      result: "success",
+      rows: rows,
+      routine: readWeeklyRoutine(ss)
+    })).setMimeType(ContentService.MimeType.JSON);
   } catch(err) {
     return ContentService.createTextOutput(JSON.stringify({ result: "error", error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
   }
@@ -1432,10 +1613,15 @@ function removeDuplicateRows() {
     ];
 
     const state = {
-      view: 'workout',
+      view: 'routine',
       step: 'select',
       activeCategory: 'ALL',
       exercises: [],
+
+      // AI Weekly Routine State
+      weeklyRoutine: [],
+      routineSelectedWeek: '',
+      routineSelectedDay: 'ALL',
       
       // Multi-exercise Architecture
       selectedExercises: [], // Array of exercise objects (max 3)
@@ -1730,9 +1916,15 @@ function removeDuplicateRows() {
         if (savedUrl) {
           state.gasWebhookUrl = savedUrl;
         }
+
+        const savedRoutine = localStorage.getItem('wt_weekly_routine');
+        if (savedRoutine) {
+          state.weeklyRoutine = JSON.parse(savedRoutine);
+        }
       } catch (e) {
         state.exercises = [...DEFAULT_EXERCISES];
         state.history = [];
+        state.weeklyRoutine = [];
       }
     }
 
@@ -1742,6 +1934,10 @@ function removeDuplicateRows() {
 
     function saveHistory() {
       try { localStorage.setItem('wt_history', JSON.stringify(state.history)); } catch (e) {}
+    }
+
+    function saveWeeklyRoutine() {
+      try { localStorage.setItem('wt_weekly_routine', JSON.stringify(state.weeklyRoutine)); } catch (e) {}
     }
 
     // Audio Synthesizer
@@ -2089,6 +2285,19 @@ function removeDuplicateRows() {
       document.getElementById('plan-sets-count').textContent = state.roundCount;
 
       renderPlanExerciseTabs();
+
+      // AI Coaching Guide Banner
+      const aiGuideBox = document.getElementById('plan-ai-guide-box');
+      const aiGuideText = document.getElementById('plan-ai-guide-text');
+      if (aiGuideBox && aiGuideText) {
+        if (curConfig.aiGuide && String(curConfig.aiGuide).trim()) {
+          aiGuideText.textContent = curConfig.aiGuide;
+          aiGuideBox.classList.remove('hidden');
+        } else {
+          aiGuideText.textContent = '';
+          aiGuideBox.classList.add('hidden');
+        }
+      }
 
       // Last session banner for current exercise
       const lastBox = document.getElementById('plan-last-record-box');
@@ -2576,6 +2785,7 @@ function removeDuplicateRows() {
       });
 
       updateSyncButtonUI(sessionLog);
+      renderRoutineView();
 
       if (state.gasWebhookUrl) {
         sendWorkoutToGoogleSheets(sessionLog, false);
@@ -2725,14 +2935,23 @@ function removeDuplicateRows() {
       const fetchText = document.getElementById('fetch-text');
       const fetchSpinner = document.getElementById('fetch-spinner');
       const syncIndicator = document.getElementById('history-sync-indicator');
+      const routineSpinner = document.getElementById('routine-sync-spinner');
 
-      fetchText.textContent = '동기화 중...';
-      fetchSpinner.classList.remove('hidden');
-      fetchSpinner.classList.add('inline-block', 'spinning');
-      syncIndicator.textContent = '요청 중...';
-      syncIndicator.className = 'text-[9px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-medium';
+      if (fetchText) fetchText.textContent = '동기화 중...';
+      if (fetchSpinner) {
+        fetchSpinner.classList.remove('hidden');
+        fetchSpinner.classList.add('inline-block', 'spinning');
+      }
+      if (routineSpinner) {
+        routineSpinner.classList.remove('hidden');
+        routineSpinner.classList.add('inline-block', 'spinning');
+      }
+      if (syncIndicator) {
+        syncIndicator.textContent = '요청 중...';
+        syncIndicator.className = 'text-[9px] bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-medium';
+      }
 
-      showToast('구글 시트에서 운동 기록을 불러오는 중...', true);
+      showToast('구글 시트에서 운동 기록과 추천 루틴을 불러오는 중...', true);
 
       fetch(state.gasWebhookUrl)
         .then(response => {
@@ -2741,36 +2960,70 @@ function removeDuplicateRows() {
         })
         .then(res => {
           state.isFetchingSheets = false;
-          fetchText.textContent = '🔄 시트';
-          fetchSpinner.classList.add('hidden');
-          fetchSpinner.classList.remove('inline-block', 'spinning');
+          if (fetchText) fetchText.textContent = '🔄 시트';
+          if (fetchSpinner) {
+            fetchSpinner.classList.add('hidden');
+            fetchSpinner.classList.remove('inline-block', 'spinning');
+          }
+          if (routineSpinner) {
+            routineSpinner.classList.add('hidden');
+            routineSpinner.classList.remove('inline-block', 'spinning');
+          }
 
-          if (res.result === 'success' && Array.isArray(res.rows)) {
-            if (res.rows.length === 0) {
-              showToast('시트에 저장된 운동 행 데이터가 0건입니다.', false);
-              syncIndicator.textContent = '0건';
-              syncIndicator.className = 'text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-medium';
-            } else {
+          if (res.result === 'success') {
+            const hasRoutine = Array.isArray(res.routine);
+            if (hasRoutine) {
+              state.weeklyRoutine = res.routine;
+              saveWeeklyRoutine();
+            }
+
+            const rowCount = Array.isArray(res.rows) ? res.rows.length : 0;
+            if (rowCount > 0) {
               integrateSheetRowsIntoHistory(res.rows);
-              showToast(`구글 시트에서 총 ${res.rows.length}개 세트를 동기화했습니다! 🎉`, true);
-              syncIndicator.textContent = '동기화 완료 ✓';
-              syncIndicator.className = 'text-[9px] bg-[#3182F6]/20 text-[#3182F6] px-2 py-0.5 rounded-full font-semibold';
+            } else {
+              renderRoutineView();
+            }
+
+            const routineCount = hasRoutine ? res.routine.length : 0;
+            if (rowCount === 0 && routineCount === 0) {
+              showToast('시트에 저장된 운동 기록 및 추천 루틴이 없습니다.', false);
+              if (syncIndicator) {
+                syncIndicator.textContent = '0건';
+                syncIndicator.className = 'text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-medium';
+              }
+            } else {
+              const routineNote = hasRoutine ? ` · 추천 루틴 ${routineCount}건` : '';
+              showToast(`구글 시트 동기화 완료! (기록 ${rowCount}건${routineNote}) 🎉`, true);
+              if (syncIndicator) {
+                syncIndicator.textContent = '동기화 완료 ✓';
+                syncIndicator.className = 'text-[9px] bg-[#3182F6]/20 text-[#3182F6] px-2 py-0.5 rounded-full font-semibold';
+              }
             }
           } else {
             showToast('데이터 응답 오류: ' + (res.message || res.error || ''), false);
-            syncIndicator.textContent = '오류';
-            syncIndicator.className = 'text-[9px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-medium';
+            if (syncIndicator) {
+              syncIndicator.textContent = '오류';
+              syncIndicator.className = 'text-[9px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-medium';
+            }
           }
         })
         .catch(err => {
           console.error('Fetch error:', err);
           state.isFetchingSheets = false;
-          fetchText.textContent = '🔄 시트';
-          fetchSpinner.classList.add('hidden');
-          fetchSpinner.classList.remove('inline-block', 'spinning');
+          if (fetchText) fetchText.textContent = '🔄 시트';
+          if (fetchSpinner) {
+            fetchSpinner.classList.add('hidden');
+            fetchSpinner.classList.remove('inline-block', 'spinning');
+          }
+          if (routineSpinner) {
+            routineSpinner.classList.add('hidden');
+            routineSpinner.classList.remove('inline-block', 'spinning');
+          }
           showToast('동기화 실패: Apps Script의 [신규 버전] 배포 여부를 확인해주세요.', false);
-          syncIndicator.textContent = '연결 오류';
-          syncIndicator.className = 'text-[9px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-medium';
+          if (syncIndicator) {
+            syncIndicator.textContent = '연결 오류';
+            syncIndicator.className = 'text-[9px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-medium';
+          }
         });
     }
 
@@ -2912,6 +3165,7 @@ function removeDuplicateRows() {
       saveHistory();
       renderHistoryView();
       renderCardioView();
+      renderRoutineView();
     }
 
     function copyForGoogleSheets() {
@@ -2996,7 +3250,7 @@ function removeDuplicateRows() {
 
     function switchView(viewName) {
       state.view = viewName;
-      ['workout', 'cardio', 'history', 'settings', 'exercises'].forEach(v => {
+      ['routine', 'workout', 'cardio', 'history', 'settings', 'exercises'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         const tab = document.getElementById(`tab-nav-${v}`);
         if (!el || !tab) return;
@@ -3011,6 +3265,9 @@ function removeDuplicateRows() {
         }
       });
 
+      if (viewName === 'routine') {
+        renderRoutineView();
+      }
       if (viewName === 'cardio') {
         renderCardioView();
       }
@@ -3481,10 +3738,11 @@ function removeDuplicateRows() {
       }
       const backupData = {
         app: 'WorkoutCoach',
-        version: '2.1',
+        version: '2.2',
         exportedAt: new Date().toISOString(),
         history: state.history,
         exercises: state.exercises,
+        weeklyRoutine: state.weeklyRoutine,
         gasWebhookUrl: state.gasWebhookUrl
       };
 
@@ -3512,6 +3770,10 @@ function removeDuplicateRows() {
               state.exercises = data.exercises;
               saveExercises();
             }
+            if (Array.isArray(data.weeklyRoutine)) {
+              state.weeklyRoutine = data.weeklyRoutine;
+              saveWeeklyRoutine();
+            }
             if (data.gasWebhookUrl) {
               state.gasWebhookUrl = data.gasWebhookUrl;
               try { localStorage.setItem('wt_gas_url', state.gasWebhookUrl); } catch (err) {}
@@ -3519,6 +3781,7 @@ function removeDuplicateRows() {
             renderExerciseGrid();
             renderHistoryView();
             renderCardioView();
+            renderRoutineView();
             showToast(`백업 복원 완료! (총 ${data.history.length}개 세션)`, true);
           } else {
             showToast('올바르지 않은 백업 파일 형식입니다.', false);
@@ -3786,6 +4049,7 @@ function removeDuplicateRows() {
       saveHistory();
       cancelEditCardio();
       renderCardioView();
+      renderRoutineView();
       if (state.view === 'history') renderHistoryView();
 
       showToast(isEdit ? '유산소 기록이 수정되었어요! ✓' : '유산소 기록이 저장되었어요! 🏃', true);
@@ -3863,6 +4127,7 @@ function removeDuplicateRows() {
       state.history = state.history.filter(h => h.id !== id);
       saveHistory();
       renderCardioView();
+      renderRoutineView();
       if (state.view === 'history') renderHistoryView();
       showToast('유산소 기록이 삭제되었어요.', false);
     }
@@ -4038,6 +4303,553 @@ function removeDuplicateRows() {
       bindCardioCardActions(listEl, false);
     }
 
+    // ==============================================
+    // AI WEEKLY RECOMMENDED ROUTINE VIEW & LOGIC
+    // ==============================================
+    const DAY_NAMES_KR = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function normalizeDayKr(dayStr) {
+      let s = String(dayStr || '').trim().replace(/\s+/g, '');
+      if (!s) return '';
+      s = s.replace(/요일$/, '');
+      const map = {
+        SUN: '일', SUNDAY: '일', '일': '일',
+        MON: '월', MONDAY: '월', '월': '월',
+        TUE: '화', TUESDAY: '화', '화': '화',
+        WED: '수', WEDNESDAY: '수', '수': '수',
+        THU: '목', THURSDAY: '목', '목': '목',
+        FRI: '금', FRIDAY: '금', '금': '금',
+        SAT: '토', SATURDAY: '토', '토': '토'
+      };
+      const upper = s.toUpperCase();
+      return map[upper] || map[s] || s;
+    }
+
+    function getTodayDayKr() {
+      return DAY_NAMES_KR[new Date().getDay()];
+    }
+
+    function parseWeekRange(weekStr) {
+      const s = String(weekStr || '').trim();
+      const m = s.match(/(\d{4}\s*[-./]\s*\d{1,2}\s*[-./]\s*\d{1,2})\s*[~-]\s*(\d{4}\s*[-./]\s*\d{1,2}\s*[-./]\s*\d{1,2})/);
+      if (!m) return { start: '', end: '' };
+      return {
+        start: normalizeSheetDate(m[1]),
+        end: normalizeSheetDate(m[2])
+      };
+    }
+
+    function getAvailableRoutineWeeks() {
+      const weekSet = new Set();
+      (state.weeklyRoutine || []).forEach(r => {
+        if (r && r.week) weekSet.add(String(r.week).trim());
+      });
+      return Array.from(weekSet).sort((a, b) => {
+        const ra = parseWeekRange(a);
+        const rb = parseWeekRange(b);
+        return (rb.start || b).localeCompare(ra.start || a);
+      });
+    }
+
+    function pickDefaultRoutineWeek(weeks) {
+      if (!weeks || weeks.length === 0) return '';
+      const todayStr = getLocalDateStr();
+      const active = weeks.find(w => {
+        const r = parseWeekRange(w);
+        return r.start && r.end && todayStr >= r.start && todayStr <= r.end;
+      });
+      return active || weeks[0];
+    }
+
+    function classifyRoutineItem(item) {
+      const cat = String((item && item.category) || '').trim();
+      const ex = String((item && item.exercise) || '').trim();
+      const guide = String((item && item.guide) || '').trim();
+      if (cat.includes('휴식') || (!cat && ex.includes('휴식'))) return 'rest';
+      if (
+        cat.includes('유산소') ||
+        guide.includes('[유산소]') ||
+        DEFAULT_CARDIO_TYPES.some(t => ex.includes(t.name)) ||
+        ex.includes('러닝') ||
+        ex.includes('트레드밀') ||
+        ex.includes('사이클') ||
+        ex.includes('조깅')
+      ) {
+        return 'cardio';
+      }
+      return 'weight';
+    }
+
+    function parseRoutineCardioGuide(guideStr) {
+      const raw = String(guideStr || '').trim();
+      const cleaned = raw.replace(/^\[유산소\]\s*/i, '');
+      const parts = cleaned.split('|').map(p => p.trim()).filter(Boolean);
+      let targetDistanceKm = 0;
+      let targetHr = 0;
+      let targetPace = '';
+      const commentParts = [];
+
+      parts.forEach(part => {
+        let m = part.match(/목표\s*거리\s*:\s*([0-9.]+)\s*km/i);
+        if (m) {
+          targetDistanceKm = parseFloat(m[1]) || 0;
+          return;
+        }
+        m = part.match(/목표\s*심박\s*:\s*(\d+)\s*bpm/i);
+        if (m) {
+          targetHr = parseInt(m[1], 10) || 0;
+          return;
+        }
+        m = part.match(/목표\s*페이스\s*:\s*(.+)$/i);
+        if (m) {
+          targetPace = m[1].trim();
+          return;
+        }
+        m = part.match(/코멘트\s*:\s*(.+)$/i);
+        if (m) {
+          commentParts.push(m[1].trim());
+          return;
+        }
+        commentParts.push(part);
+      });
+
+      return {
+        targetDistanceKm,
+        targetHr,
+        targetPace,
+        comment: commentParts.join(' · ')
+      };
+    }
+
+    function isRoutineItemCompleted(item, weekStr) {
+      if (!item || classifyRoutineItem(item) === 'rest') return false;
+      const targetNorm = String(item.exercise || '').replace(/\s+/g, '').toLowerCase();
+      if (!targetNorm) return false;
+
+      let { start, end } = parseWeekRange(weekStr || item.week);
+      if (!start || !end) {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const d7 = new Date(today);
+        d7.setDate(today.getDate() - 6);
+        start = getLocalDateStr(d7);
+        end = getLocalDateStr(today);
+      }
+
+      const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
+      return (state.history || []).some(h => {
+        if (!h || !h.date) return false;
+        const hd = normalizeSheetDate(h.date);
+        if (hd < start || hd > end) return false;
+        if (norm(h.exercise) === targetNorm) return true;
+        if (Array.isArray(h.exercises) && h.exercises.some(e => norm(e) === targetNorm)) return true;
+        if (Array.isArray(h.sets) && h.sets.some(s => norm(s.exercise) === targetNorm)) return true;
+        return false;
+      });
+    }
+
+    function ensureWeightExerciseRegistered(name, category) {
+      const trimmedName = String(name || '').trim();
+      const targetNorm = trimmedName.replace(/\s+/g, '').toLowerCase();
+      const existing = state.exercises.find(e => String(e.name || '').replace(/\s+/g, '').toLowerCase() === targetNorm);
+      if (existing) return { exercise: existing, created: false };
+
+      const rawCat = String(category || '');
+      let mappedCat = '웨이트';
+      if (rawCat.includes('가슴')) mappedCat = '가슴';
+      else if (rawCat.includes('하체')) mappedCat = '하체';
+      else if (rawCat.includes('등')) mappedCat = '등';
+      else if (rawCat.includes('어깨')) mappedCat = '어깨';
+      else if (rawCat.includes('팔')) mappedCat = '팔';
+
+      const iconMap = { '가슴': '🦅', '하체': '🦵', '등': '🧗', '어깨': '🛡️', '팔': '💪' };
+      const restMap = { '하체': 90, '가슴': 75, '어깨': 75, '등': 60, '팔': 45 };
+
+      const newEx = {
+        id: 'ai_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: trimmedName,
+        category: mappedCat,
+        icon: iconMap[mappedCat] || '🏋️',
+        defaultRestSec: restMap[mappedCat] || 60
+      };
+      state.exercises.push(newEx);
+      saveExercises();
+      renderExerciseGrid();
+      return { exercise: newEx, created: true };
+    }
+
+    function launchRoutineWeightBatch(items) {
+      const weightItems = (items || []).filter(it => classifyRoutineItem(it) === 'weight');
+      if (weightItems.length === 0) return;
+
+      let truncated = false;
+      let targetItems = weightItems;
+      if (weightItems.length > 3) {
+        targetItems = weightItems.slice(0, 3);
+        truncated = true;
+      }
+
+      const resolvedExercises = [];
+      const addedNames = [];
+      targetItems.forEach(item => {
+        const res = ensureWeightExerciseRegistered(item.exercise, item.category);
+        resolvedExercises.push(res.exercise);
+        if (res.created) addedNames.push(res.exercise.name);
+      });
+
+      const baseSets = Math.max(1, Math.min(12, parseInt(targetItems[0].targetSets, 10) || 4));
+      state.selectedExercises = resolvedExercises;
+      state.workoutMode = resolvedExercises.length > 1 ? 'sequential' : 'superset';
+      state.roundCount = baseSets;
+      state.exerciseConfigs = {};
+
+      targetItems.forEach((item, idx) => {
+        const ex = resolvedExercises[idx];
+        const setCount = resolvedExercises.length > 1
+          ? baseSets
+          : Math.max(1, Math.min(12, parseInt(item.targetSets, 10) || 4));
+        const wt = parseFloat(item.targetWeight) || 0;
+        const rp = parseInt(item.targetReps, 10) || 10;
+
+        const sets = [];
+        for (let i = 1; i <= setCount; i++) {
+          sets.push({
+            setNum: i,
+            targetWeight: wt,
+            targetReps: rp,
+            actualWeight: wt,
+            actualReps: rp,
+            completed: false
+          });
+        }
+
+        const lastSession = state.history.find(h => {
+          if (h.exercise === ex.name) return true;
+          if (h.exercises && h.exercises.includes(ex.name)) return true;
+          return false;
+        });
+
+        state.exerciseConfigs[ex.id] = {
+          exercise: ex,
+          sets: sets,
+          selectedRestSec: ex.defaultRestSec || 60,
+          lastRecordSession: lastSession || null,
+          aiGuide: item.guide || ''
+        };
+      });
+
+      const firstEx = resolvedExercises[0];
+      state.activePlanTabExId = firstEx.id;
+      state.selectedExercise = firstEx;
+      state.sets = state.exerciseConfigs[firstEx.id].sets;
+      state.planSets = state.roundCount;
+      state.selectedRestSec = state.exerciseConfigs[firstEx.id].selectedRestSec;
+
+      switchView('workout');
+      showStep('plan');
+      renderPlanScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (truncated) {
+        showToast(`최대 3종까지 가능하여 앞 3개(${resolvedExercises.map(e => e.name).join(', ')})를 담았어요!`, true);
+      } else if (addedNames.length > 0) {
+        showToast(`신규 종목(${addedNames.join(', ')}) 자동 등록 및 AI 목표를 불러왔어요! ✨`, true);
+      } else {
+        showToast('AI 추천 목표가 세트 계획에 반영되었어요! ✨', true);
+      }
+    }
+
+    function launchRoutineCardio(item) {
+      if (!item) return;
+      const parsed = parseRoutineCardioGuide(item.guide);
+      switchView('cardio');
+      cancelEditCardio();
+
+      const matched = DEFAULT_CARDIO_TYPES.find(t => t.name === item.exercise);
+      if (matched) {
+        state.cardioSelectedType = matched.name;
+      } else {
+        state.cardioSelectedType = '직접 입력';
+        const customInput = document.getElementById('cardio-custom-name');
+        if (customInput) customInput.value = item.exercise || '';
+      }
+      renderCardioTypeChips();
+
+      const distEl = document.getElementById('cardio-distance');
+      const notesEl = document.getElementById('cardio-notes');
+      if (distEl && parsed.targetDistanceKm > 0) {
+        distEl.value = parsed.targetDistanceKm;
+      }
+
+      const noteParts = [];
+      if (parsed.targetDistanceKm > 0) noteParts.push(`목표거리 ${parsed.targetDistanceKm}km`);
+      if (parsed.targetHr > 0) noteParts.push(`목표심박 ${parsed.targetHr}bpm`);
+      if (parsed.targetPace) noteParts.push(`목표페이스 ${parsed.targetPace}`);
+      if (parsed.comment) noteParts.push(parsed.comment);
+      if (notesEl) {
+        notesEl.value = noteParts.length > 0 ? `[AI 추천] ${noteParts.join(' · ')}` : '';
+      }
+
+      updateCardioLivePreview();
+      const card = document.getElementById('cardio-entry-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`${item.exercise} AI 추천 목표가 입력되었어요! 🏃`, true);
+    }
+
+    function renderRoutineItemCardHtml(item, weekIdx, weekStr, isCompact) {
+      const kind = classifyRoutineItem(item);
+      const completed = isRoutineItemCompleted(item, weekStr);
+      const completedBadge = completed
+        ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold shrink-0">✓ 완료</span>`
+        : '';
+
+      if (kind === 'rest') {
+        return `
+          <div class="p-3.5 rounded-2xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-slate-500/15 flex items-center justify-center text-sm shrink-0">🌿</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-slate-500/15 text-[var(--text-secondary)] font-bold">휴식</span>
+                    <h4 class="text-xs sm:text-sm font-black text-[var(--text-primary)] truncate">${escapeHtml(item.exercise || '완전 휴식')}</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${item.guide ? `<p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">💡 ${escapeHtml(item.guide)}</p>` : ''}
+          </div>
+        `;
+      }
+
+      if (kind === 'cardio') {
+        const parsed = parseRoutineCardioGuide(item.guide);
+        const pills = [];
+        if (parsed.targetDistanceKm > 0) {
+          pills.push(`<span class="text-[10px] px-2 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono-num font-bold text-[#3182F6]">거리 ${parsed.targetDistanceKm}km</span>`);
+        }
+        if (parsed.targetHr > 0) {
+          pills.push(`<span class="text-[10px] px-2 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono-num font-bold text-rose-500">심박 ${parsed.targetHr}bpm</span>`);
+        }
+        if (parsed.targetPace) {
+          pills.push(`<span class="text-[10px] px-2 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono-num font-bold text-amber-600 dark:text-amber-400">페이스 ${escapeHtml(parsed.targetPace)}</span>`);
+        }
+        const guideText = parsed.comment || (!pills.length ? item.guide : '');
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-sm shrink-0">${getCardioIcon(item.exercise)}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 font-bold shrink-0">${escapeHtml(item.category || '유산소')}</span>
+                    <h4 class="text-xs sm:text-sm font-black text-[var(--text-primary)] truncate">${escapeHtml(item.exercise)}</h4>
+                    ${completedBadge}
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-launch-routine-item px-2.5 py-1.5 rounded-xl bg-[#3182F6] hover:bg-[#1B64DA] active:scale-95 text-white text-[11px] font-bold transition-all shrink-0" data-week-idx="${weekIdx}">
+                ${completed ? '다시 기록' : '▶ 유산소 시작'}
+              </button>
+            </div>
+            ${pills.length > 0 ? `<div class="flex flex-wrap gap-1.5">${pills.join('')}</div>` : ''}
+            ${guideText ? `<p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">${isCompact ? '💬' : '✨'} ${escapeHtml(guideText)}</p>` : ''}
+          </div>
+        `;
+      }
+
+      const targetSummary = `${item.targetSets}세트 · ${item.targetWeight}kg × ${item.targetRepsText || (item.targetReps + '회')}${item.targetRepsText && !String(item.targetRepsText).includes('회') ? '회' : ''}`;
+      return `
+        <div class="p-3.5 rounded-2xl bg-[var(--bg-surface-subtle)] border border-[var(--border-subtle)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-[#3182F6]/15 border border-[#3182F6]/30 flex items-center justify-center text-sm shrink-0">🏋️</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#3182F6]/10 text-[#3182F6] border border-[#3182F6]/30 font-bold shrink-0">${escapeHtml(item.category || '웨이트')}</span>
+                  <h4 class="text-xs sm:text-sm font-black text-[var(--text-primary)] truncate">${escapeHtml(item.exercise)}</h4>
+                  ${completedBadge}
+                </div>
+                <span class="text-[11px] font-mono-num font-bold text-[#3182F6] block mt-0.5">${escapeHtml(targetSummary)}</span>
+              </div>
+            </div>
+            <button type="button" class="btn-launch-routine-item px-2.5 py-1.5 rounded-xl bg-[#3182F6] hover:bg-[#1B64DA] active:scale-95 text-white text-[11px] font-bold transition-all shrink-0" data-week-idx="${weekIdx}">
+              ${completed ? '다시하기' : '▶ 시작'}
+            </button>
+          </div>
+          ${item.guide ? `<p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">✨ ${escapeHtml(item.guide)}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function renderRoutineView() {
+      const noUrlAlert = document.getElementById('routine-no-url-alert');
+      if (noUrlAlert) {
+        if (!state.gasWebhookUrl) noUrlAlert.classList.remove('hidden');
+        else noUrlAlert.classList.add('hidden');
+      }
+
+      const weeks = getAvailableRoutineWeeks();
+      const selectEl = document.getElementById('routine-week-select');
+      if (!state.routineSelectedWeek || !weeks.includes(state.routineSelectedWeek)) {
+        state.routineSelectedWeek = pickDefaultRoutineWeek(weeks);
+      }
+
+      if (selectEl) {
+        selectEl.innerHTML = '';
+        if (weeks.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '동기화된 주간 추천 루틴이 없습니다';
+          selectEl.appendChild(opt);
+        } else {
+          weeks.forEach(w => {
+            const opt = document.createElement('option');
+            opt.value = w;
+            opt.textContent = w;
+            if (w === state.routineSelectedWeek) opt.selected = true;
+            selectEl.appendChild(opt);
+          });
+        }
+      }
+
+      const weekItems = (state.weeklyRoutine || []).filter(r => r.week === state.routineSelectedWeek);
+      const actionable = weekItems.filter(r => classifyRoutineItem(r) !== 'rest');
+      const completedCount = actionable.filter(r => isRoutineItemCompleted(r, state.routineSelectedWeek)).length;
+      const progressEl = document.getElementById('routine-week-progress');
+      if (progressEl) {
+        progressEl.textContent = `완료 ${completedCount} / ${actionable.length}`;
+      }
+
+      const now = new Date();
+      const todayKr = getTodayDayKr();
+      const todayBadge = document.getElementById('routine-today-badge');
+      if (todayBadge) {
+        todayBadge.textContent = `${now.getMonth() + 1}.${now.getDate()} (${todayKr})`;
+      }
+
+      const todayItemsWithIdx = weekItems
+        .map((item, idx) => ({ item, idx }))
+        .filter(entry => normalizeDayKr(entry.item.day) === todayKr);
+
+      const todayWeights = todayItemsWithIdx
+        .map(e => e.item)
+        .filter(it => classifyRoutineItem(it) === 'weight');
+
+      const batchBtn = document.getElementById('btn-routine-start-today-weights');
+      if (batchBtn) {
+        if (todayWeights.length >= 2) {
+          batchBtn.classList.remove('hidden');
+          batchBtn.innerHTML = todayWeights.length <= 3
+            ? `<span>⚡ 오늘의 웨이트 ${todayWeights.length}종 한 번에 담기</span>`
+            : `<span>⚡ 앞 3개 웨이트 한 번에 담기 (${escapeHtml(todayWeights.slice(0, 3).map(x => x.exercise).join(' · '))})</span>`;
+        } else {
+          batchBtn.classList.add('hidden');
+        }
+      }
+
+      const todayCardsEl = document.getElementById('routine-today-cards');
+      if (todayCardsEl) {
+        if (weekItems.length === 0) {
+          todayCardsEl.innerHTML = `
+            <div class="text-center py-6 text-[var(--text-muted)] text-xs toss-card-subtle">
+              상단 <b>[🔄 시트 동기화]</b> 버튼을 눌러 Google Sheets의 <b>주간 추천 루틴</b>을 불러오세요.
+            </div>
+          `;
+        } else if (todayItemsWithIdx.length === 0) {
+          todayCardsEl.innerHTML = `
+            <div class="text-center py-6 text-[var(--text-muted)] text-xs toss-card-subtle">
+              오늘(${todayKr}요일)에 배정된 추천 운동이 없습니다.
+            </div>
+          `;
+        } else {
+          todayCardsEl.innerHTML = todayItemsWithIdx
+            .map(entry => renderRoutineItemCardHtml(entry.item, entry.idx, state.routineSelectedWeek, false))
+            .join('');
+        }
+      }
+
+      const weeklyListEl = document.getElementById('routine-weekly-list');
+      if (weeklyListEl) {
+        if (weekItems.length === 0) {
+          weeklyListEl.innerHTML = `
+            <div class="text-center py-6 text-[var(--text-muted)] text-xs toss-card-subtle">
+              표시할 주간 추천 루틴이 없습니다.
+            </div>
+          `;
+        } else {
+          const daysToRender = state.routineSelectedDay === 'ALL'
+            ? DAY_NAMES_KR
+            : DAY_NAMES_KR.filter(d => d === state.routineSelectedDay);
+
+          const groupHtml = [];
+          daysToRender.forEach(day => {
+            const entries = weekItems
+              .map((item, idx) => ({ item, idx }))
+              .filter(entry => normalizeDayKr(entry.item.day) === day);
+            if (entries.length === 0) return;
+
+            const isToday = day === todayKr;
+            const dayWeights = entries.map(e => e.item).filter(it => classifyRoutineItem(it) === 'weight');
+            const dayBatchBtnHtml = dayWeights.length >= 2
+              ? `<button type="button" class="btn-routine-day-batch px-2 py-0.5 rounded-lg bg-[var(--toss-blue-weak)] text-[var(--toss-blue-weak-text)] border border-[#3182F6]/30 text-[10px] font-bold active:scale-95 transition-all" data-day="${day}">⚡ ${dayWeights.length <= 3 ? dayWeights.length + '종 담기' : '앞 3종 담기'}</button>`
+              : '';
+            const dayHeader = `
+              <div class="flex items-center justify-between mb-1.5 px-1 gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-black ${isToday ? 'text-[#3182F6]' : 'text-[var(--text-primary)]'}">${day}요일</span>
+                  ${isToday ? '<span class="text-[9px] px-2 py-0.5 rounded-full bg-[#3182F6] text-white font-bold">오늘</span>' : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${dayBatchBtnHtml}
+                  <span class="text-[10px] text-[var(--text-muted)] font-mono-num">${entries.length}개</span>
+                </div>
+              </div>
+            `;
+            const cardsHtml = entries
+              .map(entry => renderRoutineItemCardHtml(entry.item, entry.idx, state.routineSelectedWeek, true))
+              .join('');
+
+            groupHtml.push(`
+              <div class="${isToday ? 'p-2.5 rounded-2xl border border-[#3182F6]/35 bg-[var(--toss-blue-weak)]/30' : ''}">
+                ${dayHeader}
+                <div class="space-y-2">${cardsHtml}</div>
+              </div>
+            `);
+          });
+
+          weeklyListEl.innerHTML = groupHtml.length > 0
+            ? groupHtml.join('')
+            : '<div class="text-center py-6 text-[var(--text-muted)] text-xs toss-card-subtle">선택한 요일의 추천 루틴이 없습니다.</div>';
+        }
+      }
+
+      const routineRoot = document.getElementById('view-routine');
+      if (routineRoot) {
+        routineRoot.querySelectorAll('.btn-launch-routine-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.weekIdx, 10);
+            const item = weekItems[idx];
+            if (!item) return;
+            const kind = classifyRoutineItem(item);
+            if (kind === 'cardio') {
+              launchRoutineCardio(item);
+            } else if (kind === 'weight') {
+              launchRoutineWeightBatch([item]);
+            }
+          });
+        });
+        routineRoot.querySelectorAll('.btn-routine-day-batch').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetDay = btn.dataset.day;
+            const dayWeights = weekItems.filter(it => normalizeDayKr(it.day) === targetDay && classifyRoutineItem(it) === 'weight');
+            launchRoutineWeightBatch(dayWeights);
+          });
+        });
+      }
+    }
+
     function renderExerciseMgmtList() {
       const list = document.getElementById('exercise-mgmt-list');
       list.innerHTML = '';
@@ -4076,11 +4888,53 @@ function removeDuplicateRows() {
 
     function initEvents() {
       initTheme();
+      document.getElementById('tab-nav-routine').addEventListener('click', () => switchView('routine'));
       document.getElementById('tab-nav-workout').addEventListener('click', () => switchView('workout'));
       document.getElementById('tab-nav-cardio').addEventListener('click', () => switchView('cardio'));
       document.getElementById('tab-nav-history').addEventListener('click', () => switchView('history'));
       document.getElementById('tab-nav-settings').addEventListener('click', () => switchView('settings'));
       document.getElementById('tab-nav-exercises').addEventListener('click', () => switchView('exercises'));
+
+      // AI Weekly Routine Events
+      const btnRoutineSync = document.getElementById('btn-routine-sync');
+      if (btnRoutineSync) {
+        btnRoutineSync.addEventListener('click', () => {
+          fetchWorkoutHistoryFromSheets();
+        });
+      }
+      const btnGoSettingsRoutine = document.getElementById('btn-go-settings-from-routine');
+      if (btnGoSettingsRoutine) {
+        btnGoSettingsRoutine.addEventListener('click', () => switchView('settings'));
+      }
+      const routineWeekSelect = document.getElementById('routine-week-select');
+      if (routineWeekSelect) {
+        routineWeekSelect.addEventListener('change', (e) => {
+          state.routineSelectedWeek = e.target.value || '';
+          renderRoutineView();
+        });
+      }
+      const routineDayPills = document.querySelectorAll('.routine-day-pill');
+      routineDayPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          routineDayPills.forEach(p => {
+            p.classList.remove('active', 'bg-[#3182F6]', 'text-white');
+            p.classList.add('bg-[var(--bg-surface-subtle)]', 'text-[var(--text-secondary)]', 'border', 'border-[var(--border-subtle)]');
+          });
+          pill.classList.add('active', 'bg-[#3182F6]', 'text-white');
+          pill.classList.remove('bg-[var(--bg-surface-subtle)]', 'text-[var(--text-secondary)]', 'border', 'border-[var(--border-subtle)]');
+          state.routineSelectedDay = pill.dataset.day || 'ALL';
+          renderRoutineView();
+        });
+      });
+      const btnRoutineBatchWeights = document.getElementById('btn-routine-start-today-weights');
+      if (btnRoutineBatchWeights) {
+        btnRoutineBatchWeights.addEventListener('click', () => {
+          const todayKr = getTodayDayKr();
+          const weekItems = (state.weeklyRoutine || []).filter(r => r.week === state.routineSelectedWeek);
+          const todayWeights = weekItems.filter(r => normalizeDayKr(r.day) === todayKr && classifyRoutineItem(r) === 'weight');
+          launchRoutineWeightBatch(todayWeights);
+        });
+      }
 
       // Cardio Mode & Stopwatch Events
       const btnCardioManual = document.getElementById('btn-cardio-mode-manual');
@@ -4506,10 +5360,86 @@ function normalizeTimeHHMM(val) {
   return ('0' + hh).slice(-2) + ':' + ('0' + mm).slice(-2);
 }
 
-// 1. 구글 시트에서 운동 기록 가져오기 (GET)
+function normalizeDayKr(val) {
+  var s = String(val || '').trim().replace(/\\s+/g, '');
+  if (!s) return '';
+  s = s.replace(/요일$/, '');
+  var map = {
+    'SUN': '일', 'SUNDAY': '일', '일': '일',
+    'MON': '월', 'MONDAY': '월', '월': '월',
+    'TUE': '화', 'TUESDAY': '화', '화': '화',
+    'WED': '수', 'WEDNESDAY': '수', '수': '수',
+    'THU': '목', 'THURSDAY': '목', '목': '목',
+    'FRI': '금', 'FRIDAY': '금', '금': '금',
+    'SAT': '토', 'SATURDAY': '토', '토': '토'
+  };
+  var upper = s.toUpperCase();
+  if (map[upper]) return map[upper];
+  return map[s] || s;
+}
+
+function readWeeklyRoutine(ss) {
+  var sheet = ss.getSheetByName("주간 추천 루틴");
+  if (!sheet) return [];
+  var displayData = sheet.getDataRange().getDisplayValues();
+  if (!displayData || displayData.length < 2) return [];
+
+  var headers = displayData[0];
+  function findCol(patterns, fallback) {
+    for (var c = 0; c < headers.length; c++) {
+      var h = String(headers[c] || '').replace(/\\s+/g, '');
+      for (var p = 0; p < patterns.length; p++) {
+        if (patterns[p].test(h)) return c;
+      }
+    }
+    return fallback;
+  }
+
+  var idxWeek = findCol([/주차/], 0);
+  var idxDay = findCol([/요일/], 1);
+  var idxCategory = findCol([/구분|부위/], 2);
+  var idxExercise = findCol([/종목/], 3);
+  var idxSets = findCol([/세트/], 4);
+  var idxWeight = findCol([/무게|중량/], 5);
+  var idxReps = findCol([/횟수/], 6);
+  var idxGuide = findCol([/가이드|코칭|메모/], 7);
+
+  var routine = [];
+  for (var i = 1; i < displayData.length; i++) {
+    var row = displayData[i];
+    var week = String(row[idxWeek] || '').trim();
+    var day = normalizeDayKr(row[idxDay]);
+    var category = String(row[idxCategory] || '').trim();
+    var exercise = String(row[idxExercise] || '').trim();
+    if (!week && !day && !exercise) continue;
+    var repsText = String(row[idxReps] || '').trim();
+    routine.push({
+      week: week,
+      day: day,
+      category: category,
+      exercise: exercise,
+      targetSets: parseInt(String(row[idxSets] || '').replace(/[^0-9]/g, ''), 10) || 1,
+      targetWeight: parseFloat(String(row[idxWeight] || '').replace(/[^0-9.]/g, '')) || 0,
+      targetReps: parseInt(repsText.replace(/[^0-9]/g, ''), 10) || 0,
+      targetRepsText: repsText,
+      guide: String(row[idxGuide] || '').trim()
+    });
+  }
+  return routine;
+}
+
+// 1. 구글 시트에서 운동 기록 및 주간 추천 루틴 가져오기 (GET)
 function doGet(e) {
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var reqType = (e && e.parameter && e.parameter.type) ? String(e.parameter.type).toLowerCase() : '';
+    if (reqType === 'routine') {
+      return ContentService.createTextOutput(JSON.stringify({
+        result: "success",
+        routine: readWeeklyRoutine(ss)
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     var sheet = ss.getSheetByName("운동 기록");
     if (!sheet) return ContentService.createTextOutput(JSON.stringify({ result: "error" })).setMimeType(ContentService.MimeType.JSON);
     var displayData = sheet.getDataRange().getDisplayValues();
@@ -4531,7 +5461,11 @@ function doGet(e) {
         });
       }
     }
-    return ContentService.createTextOutput(JSON.stringify({ result: "success", rows: rows })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({
+      result: "success",
+      rows: rows,
+      routine: readWeeklyRoutine(ss)
+    })).setMimeType(ContentService.MimeType.JSON);
   } catch(err) {
     return ContentService.createTextOutput(JSON.stringify({ result: "error", error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
   }
@@ -4689,6 +5623,7 @@ function removeDuplicateRows() {
         saveHistory();
         renderHistoryView();
         renderCardioView();
+        renderRoutineView();
         showToast('기록이 초기화되었습니다.', false);
       });
 
@@ -4737,6 +5672,7 @@ function removeDuplicateRows() {
       renderExerciseGrid();
       initCardioFormDefaults();
       renderCardioView();
+      renderRoutineView();
       initEvents();
       if (state.gasWebhookUrl) {
         fetchWorkoutHistoryFromSheets();
