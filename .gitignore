@@ -1,2 +1,7 @@
 .DS_Store
 Thumbs.db
+
+# Code Graph DB
+code_graph.db
+code_graph.db-wal
+code_graph.db-shm
